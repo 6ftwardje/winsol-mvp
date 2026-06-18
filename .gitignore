@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+Generated/
+logs/
+Input/
+Context/
+PRD-Winsol-Calculatie-Agent-MVP.md
+*.log
+.DS_Store

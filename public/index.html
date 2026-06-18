@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lokale Winsol MVP voor calculatiedossiers." />
+    <title>Winsol Calculatie Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Winsol Calculatie Agent">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>WINSOL</span>
+        <span class="brand-product">Calculatie Agent</span>
+      </a>
+      <div class="runtime-status" id="runtimeStatus">
+        <span class="status-dot"></span>
+        <span>Configuratie controleren…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace" id="uploadWorkspace">
+        <div class="workspace-intro">
+          <p class="eyebrow">Lokale MVP · intake buitenschrijnwerk</p>
+          <h1>Van dossier naar een controleerbare calculatiefiche.</h1>
+          <p class="intro-copy">
+            Voeg de e-mail en bijlagen toe. De agent zoekt negen kerngegevens en toont voor iedere vondst de exacte bron.
+          </p>
+          <ol class="scope-list">
+            <li>Aannemer</li>
+            <li>Locatie</li>
+            <li>Offertedeadline</li>
+            <li>Uitvoering</li>
+            <li>Projectstatus</li>
+            <li>PVC / aluminium</li>
+            <li>Kleur</li>
+            <li>Raamtypes en m²</li>
+            <li>Uw-waarden</li>
+          </ol>
+        </div>
+
+        <form id="uploadForm" class="upload-panel">
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input
+              id="fileInput"
+              name="files"
+              type="file"
+              multiple
+              accept=".msg,.pdf,.xlsx,.xlsm,.txt,.csv,.md"
+            />
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15.5V19h14v-3.5" />
+              </svg>
+            </span>
+            <strong>Sleep het dossier hier</strong>
+            <span>of kies de MSG-mail en bijlagen</span>
+            <small>MSG + minimaal één PDF, XLSX/XLSM of tekstbestand</small>
+          </label>
+
+          <div class="selected-files" id="selectedFiles" aria-live="polite">
+            <p>Nog geen bestanden geselecteerd.</p>
+          </div>
+
+          <button class="primary-button" id="analyzeButton" type="submit" disabled>
+            <span>Analyseer dossier</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </button>
+          <p class="privacy-note">Bestanden worden lokaal verwerkt. Alleen relevante tekst gaat naar Anthropic wanneer een API-key is ingesteld.</p>
+        </form>
+      </section>
+
+      <section class="progress-view" id="progressView" hidden>
+        <div class="progress-copy">
+          <p class="eyebrow">Dossier wordt verwerkt</p>
+          <h2 id="progressTitle">Bestanden inventariseren…</h2>
+          <p id="progressDetail">Even geduld. Grote PDF’s en Excelbestanden kunnen enkele seconden vragen.</p>
+        </div>
+        <div class="progress-line"><span></span></div>
+        <ol class="progress-steps" id="progressSteps">
+          <li class="active">Bestanden</li>
+          <li>Tekst en tabellen</li>
+          <li>AI-extractie</li>
+          <li>Controle</li>
+        </ol>
+      </section>
+
+      <section class="review-view" id="reviewView" hidden>
+        <header class="review-header">
+          <div>
+            <p class="eyebrow">Resultaat · menselijke controle aanbevolen</p>
+            <h2>Controleer de gevonden gegevens.</h2>
+          </div>
+          <button class="secondary-button" id="newDossierButton" type="button">Nieuw dossier</button>
+        </header>
+
+        <div class="warning-strip" id="warningStrip" hidden>
+          <div>
+            <strong id="warningCount">0 waarschuwingen</strong>
+            <p>Niet gevonden of onzeker betekent: nakijken vóór gebruik.</p>
+          </div>
+          <button type="button" id="toggleWarnings">Bekijk waarschuwingen</button>
+        </div>
+        <ul class="warning-list" id="warningList" hidden></ul>
+
+        <div class="review-layout">
+          <div class="field-list" id="fieldList"></div>
+
+          <aside class="document-inspector">
+            <div class="inspector-heading">
+              <p class="eyebrow">Dossierinventaris</p>
+              <span id="documentCount">0 bestanden</span>
+            </div>
+            <div id="documentList"></div>
+          </aside>
+        </div>
+
+        <footer class="review-actions">
+          <div>
+            <strong>Klaar om te exporteren?</strong>
+            <p>Wijzigingen hierboven worden meegenomen in het Excelbestand.</p>
+          </div>
+          <button class="primary-button" id="generateButton" type="button">
+            <span>Genereer calculatiefiche</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" />
+            </svg>
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
